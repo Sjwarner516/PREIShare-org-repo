@@ -1,4 +1,5 @@
 import type { PropertyListingRow } from '../../lib/supabase/types'
+import { SavePropertyButton } from './SavePropertyButton'
 import './listings.css'
 
 export type ListingCardProps = {
@@ -23,6 +24,7 @@ export function ListingCard({ listing }: ListingCardProps) {
       <p>{listing.property_type.replaceAll('_', ' ')}</p>
       <p>{price}</p>
       <p>Status: {listing.status.replaceAll('_', ' ')}</p>
+      <SavePropertyButton propertyId={listing.id} initiallySaved={false} />
     </article>
   )
 }
