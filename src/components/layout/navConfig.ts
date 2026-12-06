@@ -25,6 +25,11 @@ export const dashboardNavItems: NavItemConfig[] = [
     path: '/dashboard/profile',
     title: 'Your profile',
   },
+  {
+    label: 'Saved',
+    path: '/saved',
+    title: 'Your saved properties',
+  },
 ]
 
 export function getPageTitle(pathname: string): string {
