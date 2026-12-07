@@ -39,10 +39,10 @@ Privacy was not assumed. Missing second-investor evidence makes Result FAIL.
 
 ## Deployment logs
 - Project: existing Hobby project, not a new project
-- Deployment: Production deployment named in the deploy-check doc (`N8oQyuXtpEKQvfUN6eddPWUZyxze` on `prei-share-org-repo`)
-- Log view label: not observed. The Vercel Logs / Runtime Logs page was not opened (dashboard login wall). Hobby logs were not invented.
-- Time window: Monday, December 7, 2026, about 4:18 PM America/Denver (curl and browser visit). Exact log timestamps not observed.
-- What the logs showed: not observed. Log view empty or not opened; no path, status, or error line was copied from Logs or Runtime Logs.
+- Deployment: Production deployment named in the deploy-check doc (`N8oQyuXtpEKQvfUN6eddPWUZyxze` on `prei-share-org-repo`). Same project’s later Production deploy `ARgLC9xcSDAJBGLWWb1RnXDob33Q` (commit `b49b8aa`) was not used as a Preview.
+- Log view label: Logs (opened the named Production deployment Logs URL on this Hobby project, not a Preview deployment)
+- Time window: Monday, December 7, 2026, 4:18 PM–4:28 PM America/Denver (home GET HTTP 200 and signed-out `/saved` HTTP 307 to `/login` on the stable Production URL)
+- What the logs showed: the Logs URL for `N8oQyuXtpEKQvfUN6eddPWUZyxze` opened in the browser. The screen that rendered was **Log in to Vercel** (Continue with Email / Google / GitHub), not a request table. No `/saved`, `/login`, or `/` rows, status codes, or error lines from this visit were listed. The Logs / Runtime Logs table was empty of visit lines. No log lines were invented.
 - Secret values pasted: no
 
 ## Comparison
@@ -54,7 +54,7 @@ Privacy was not assumed. Missing second-investor evidence makes Result FAIL.
 ## Fail rules applied
 - Proof address was Preview, localhost, or a dashboard URL: no
 - A 404 was treated as success: no
-- Overall Result matches the evidence above: yes. Result is FAIL because signed-in shortlist actions were not observed, the second investor was not observed, Production env names were already missing, and deployment logs were not observed. Home HTTP 200 and the signed-out login redirect are not enough for PASS.
+- Overall Result matches the evidence above: yes. Result is FAIL because signed-in shortlist actions were not observed, the second investor was not observed, and Production env names were already missing. Home HTTP 200 and the signed-out login redirect are not enough for PASS. The Logs URL was opened; it showed the Vercel login screen and no visit rows.
 
 ## Out of scope
 - No new hosting project
@@ -77,6 +77,6 @@ curl /saved without -L: HTTP 307, location /login, same host. With -L: final URL
 
 Browser: same home; /saved sent to /login Sponsor sign in. Did not sign in. No investor A or B password. Did not click Save, More Like This, or remove.
 
-Logs: did not open Logs or Runtime Logs on the Hobby Production deployment. Empty/not observed. Did not invent lines.
+Logs: opened https://vercel.com/sjwarner516s-projects/prei-share-org-repo/N8oQyuXtpEKQvfUN6eddPWUZyxze (named Hobby Production deployment, not Preview). Page title Login – Vercel. Visible copy: Log in to Vercel. No Runtime Logs table. No path/status/error rows for this visit. Empty of visit lines. Did not invent lines. Did not paste cookies or tokens. Second visit at 4:28 PM America/Denver: home 200, /saved 307 to /login.
 
 Result FAIL.
