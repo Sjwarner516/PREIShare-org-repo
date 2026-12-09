@@ -6,6 +6,7 @@
  */
 import { createServerFn } from '@tanstack/react-start'
 import { getSession } from '../lib/auth/session.server'
+import { catalogListingById } from '../lib/catalog-listings'
 import { createServerSupabaseClient } from '../lib/supabase/server'
 import type { SavedProperty } from '../types'
 
@@ -29,19 +30,20 @@ const SAVED_COLUMNS = 'id, user_id, property_id, created_at' as const
 
 /**
  * DATABASE fields come from saved_properties.
- * SCREEN listing fields are not shortlist columns; a later /saved page fills them
- * from the existing properties listing. This file queries saved_properties only.
+ * SCREEN listing fields are copied from the existing public.properties catalog
+ * (sample seed ids used by /search). They are not shortlist columns.
  */
 function toSavedProperty(row: SavedRow): SavedProperty {
+  const listing = catalogListingById(row.property_id)
   return {
     id: row.id,
     user_id: row.user_id,
     property_id: row.property_id,
     created_at: row.created_at,
     listing: {
-      title: '',
-      description: null,
-      location: null,
+      title: listing?.title ?? '',
+      description: listing?.description ?? null,
+      location: listing?.location ?? null,
     },
   }
 }

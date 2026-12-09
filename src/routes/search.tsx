@@ -1,27 +1,17 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
+import {
+  SearchResults,
+  type SearchHit,
+} from '../components/search/SearchResults'
 
 export const Route = createFileRoute('/search')({
   component: PropertySearchPage,
 })
 
-type SearchResult = {
-  id: string
-  title: string
-  description: string
-  city?: string | null
-  similarity: number
-}
-
-function snippet(text: string, max = 160) {
-  const trimmed = text.trim()
-  if (trimmed.length <= max) return trimmed
-  return `${trimmed.slice(0, max).trimEnd()}…`
-}
-
 function PropertySearchPage() {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<SearchResult[]>([])
+  const [results, setResults] = useState<SearchHit[]>([])
   const [status, setStatus] = useState<'idle' | 'loading' | 'error' | 'done'>(
     'idle',
   )
@@ -48,7 +38,7 @@ function PropertySearchPage() {
       })
       const data = (await res.json()) as {
         error?: string
-        results?: SearchResult[]
+        results?: SearchHit[]
       }
       if (!res.ok) {
         throw new Error(data.error || 'Search failed')
@@ -80,6 +70,8 @@ function PropertySearchPage() {
           Describe the kind of investment property you want. We match meaning,
           not only exact words — for example a peaceful lakeside stay with guest
           income, a family house near schools, or a loft you can walk to dinner.
+          Sign in, then Save a result. That stores a public.properties id on
+          your private shortlist, not a sponsor dashboard listing id.
         </p>
 
         <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3">
@@ -104,7 +96,7 @@ function PropertySearchPage() {
         </form>
 
         {status === 'loading' ? (
-          <p className="mt-4 text-[var(--sea-ink-soft)]">Searching sample listings…</p>
+          <p className="mt-4 text-[var(--sea-ink-soft)]">Searching listings…</p>
         ) : null}
 
         {errorMessage ? (
@@ -120,25 +112,7 @@ function PropertySearchPage() {
           </p>
         ) : null}
 
-        {results.length > 0 ? (
-          <ol className="mt-6 list-decimal space-y-4 pl-5">
-            {results.map((r) => (
-              <li key={r.id} className="text-[var(--sea-ink)]">
-                <strong>{r.title}</strong>
-                {r.city ? (
-                  <div className="text-sm text-[var(--sea-ink-soft)]">{r.city}</div>
-                ) : null}
-                <div className="text-[var(--sea-ink-soft)]">
-                  {snippet(r.description ?? '')}
-                </div>
-                <div className="text-sm">
-                  Similarity:{' '}
-                  {typeof r.similarity === 'number' ? r.similarity.toFixed(3) : '—'}
-                </div>
-              </li>
-            ))}
-          </ol>
-        ) : null}
+        <SearchResults results={results} />
       </section>
     </main>
   )

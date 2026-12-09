@@ -60,6 +60,7 @@ export function SavePropertyButton({
         disabled={pending}
         aria-pressed={saved}
         aria-busy={pending}
+        className="mt-2 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] disabled:opacity-60"
       >
         {label}
       </button>

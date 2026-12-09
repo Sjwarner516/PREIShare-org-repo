@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/about')({
   component: About,
@@ -10,12 +10,19 @@ function About() {
       <section className="island-shell rounded-2xl p-6 sm:p-8">
         <p className="island-kicker mb-2">About</p>
         <h1 className="display-title mb-3 text-4xl font-bold text-[var(--sea-ink)] sm:text-5xl">
-          A small starter with room to grow.
+          PREIshare
         </h1>
         <p className="m-0 max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
-          TanStack Start gives you type-safe routing, server functions, and
-          modern SSR defaults. Use this as a clean foundation, then layer in
-          your own routes, styling, and add-ons.
+          PREIshare helps people make better real-estate decisions by turning
+          property and market data into clear intelligence. Investors search
+          published listings by meaning, then save the ones they want to
+          revisit. The shortlist is private on purpose: two people can save the
+          same listing, but each person only sees their own rows.
+        </p>
+        <p className="mt-6 m-0 max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
+          Sign in, open Search, Save a result, then visit{' '}
+          <Link to="/saved">Saved</Link>. More Like This reuses the same
+          meaning search already used on the catalog.
         </p>
       </section>
     </main>
