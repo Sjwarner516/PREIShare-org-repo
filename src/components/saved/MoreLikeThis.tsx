@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createServerFn } from '@tanstack/react-start'
+import { listingQueryText } from '../../lib/catalog-listings'
 import {
   searchPropertiesByText,
   type PropertyMatch,
@@ -11,12 +12,6 @@ type MoreLikeThisProps = {
 }
 
 const MAX_SIMILAR = 3
-
-function listingQueryText(saved: SavedProperty): string {
-  const title = saved.listing.title.trim()
-  const description = (saved.listing.description ?? '').trim()
-  return [title, description].filter(Boolean).join('\n\n')
-}
 
 /**
  * Thin server forwarder: same export Sprint 5 already uses.
@@ -40,7 +35,7 @@ const loadSimilarListings = createServerFn({ method: 'POST' })
 
 export function MoreLikeThis({ saved }: MoreLikeThisProps) {
   const propertyId = saved.property_id
-  const query = listingQueryText(saved)
+  const query = listingQueryText(saved.listing)
   const [items, setItems] = useState<PropertyMatch[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
